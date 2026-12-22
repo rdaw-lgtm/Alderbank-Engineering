@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing-page messaging integration contract</title>
+</head>
+<body>
+  <main>
+    <h1>Landing-page messaging integration contract</h1>
+    <p>This repository has no production landing page, API client or design system.
+      The component in <code>src/landing-page.js</code> is an integration boundary,
+      not evidence that production AC-07 is complete.</p>
+    <h2>Host integration</h2>
+    <ol>
+      <li>Import <code>mountLandingPage</code> and load <code>src/landing-page.css</code>.</li>
+      <li>Supply the page container, a request callback accepting <code>{ signal }</code>,
+        the existing verified and rejection renderers, and the host-approved deadline
+        as <code>timeoutMs</code>. No deadline or automatic retry policy is assumed.</li>
+      <li>Normalise responses to <code>{ outcome: 'verified' | 'rejected' | 'timeout' | 'unavailable' }</code>.
+        Only an explicit business rejection may produce <code>rejected</code>.
+        HTTP errors, transport failures, missing responses and deadline expiry must not
+        become business rejections. Do not convert an error to rejection in the adapter.</li>
+      <li>Keep the current genuine rejection renderer unchanged. Only the temporary path
+        uses the blue pause panel, pause symbol, paused heading and Try again button.
+        Retry repeats the supplied request once; supply an operation safe to repeat.</li>
+      <li>Call <code>dispose()</code> on navigation or unmount. The component aborts old
+        work and ignores late responses. No persistence or account permissions change.</li>
+    </ol>
+    <h2>Copy approval required: Open Q8</h2>
+    <p>Provisional heading: “Your application is paused”. Provisional description:
+      “Something went wrong temporarily. Please try again.” Action: “Try again”.
+      The copy does not promise saved progress, a completed verification or an approval.
+      Exact wording and the accountable approver remain unresolved; obtain sign-off
+      before customer release.</p>
+    <h2>Verification and remaining evidence</h2>
+    <p>Run <code>npm test</code> and <code>npm run check</code> with Node.js 22 or newer.
+      Tests use a local DOM double. They exercise timeouts, unavailable results, transport
+      errors, retries, stale responses, disposal and preservation of explicit rejection.</p>
+    <p>Before release, integrate with the real request and perform browser tests for
+      timeout/unavailable and genuine rejection, keyboard focus, screen-reader announcements
+      and styling. Those integration and visual checks have not been performed here.</p>
+    <p>This change does not implement saved progress, downstream triage, identity checks,
+      activation or funding controls. It does not change the pilot's NOT READY status.</p>
+    <p>Source:
+      <a href="https://one-atlas-mesa.atlassian.net/wiki/spaces/ABDAO/pages/6160407/Spec+draft+Show+a+timeout+not+a+rejection+on+the+online+account+opening+landing+page">Draft timeout messaging spec (AC-07, Open Q8)</a>.</p>
+  </main>
+</body>
+</html>

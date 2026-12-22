@@ -1,0 +1,10 @@
+{
+  "name": "alderbank-landing-page-messaging",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/landing-page.js"
+  },
+  "engines": { "node": ">=22" }
+}

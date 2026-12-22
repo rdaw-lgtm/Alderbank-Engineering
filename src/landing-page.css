@@ -1,0 +1,35 @@
+/* A pause/information treatment, not the host application's rejection styling. */
+.landing-page-message--temporary {
+  padding: 1.5rem;
+  border: 2px solid #0747a6;
+  border-inline-start-width: 0.5rem;
+  border-radius: 0.25rem;
+  background: #deebff;
+  color: #172b4d;
+}
+
+.landing-page-message__pause {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.landing-page-message--temporary button {
+  padding: 0.625rem 1rem;
+  border: 2px solid #0747a6;
+  border-radius: 0.25rem;
+  background: #0747a6;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.landing-page-message--temporary button:focus-visible,
+.landing-page-message--temporary h2:focus {
+  outline: 3px solid #172b4d;
+  outline-offset: 3px;
+}
+
+.landing-page-message--temporary button:disabled {
+  cursor: wait;
+}
